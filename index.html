@@ -1,0 +1,580 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To My Baby ♡</title>
+
+<style>
+:root {
+  --pink: #d99aaa;
+  --dark: #55464a;
+  --light: #fffaf8;
+  --soft: #f8ecec;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--light);
+  color: var(--dark);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  padding: 30px 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  animation: fadeIn .65s ease;
+}
+
+.screen.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.top-label {
+  font-family: Georgia, 'Times New Roman', 'Songti SC', serif;
+  font-size: 13px;
+  letter-spacing: 4px;
+  color: var(--pink);
+  margin-bottom: 35px;
+}
+
+.heart {
+  font-size: 65px;
+  color: var(--pink);
+  animation: heartbeat 1.5s infinite;
+  display: inline-block;
+  margin-bottom: 25px;
+}
+
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  15% { transform: scale(1.15); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.12); }
+}
+
+h1 {
+  font-family: Georgia, 'Times New Roman', 'Songti SC', serif;
+  font-size: 38px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin-bottom: 15px;
+}
+
+h2 {
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  color: #a39496;
+  font-size: 14px;
+  line-height: 2;
+  margin-bottom: 35px;
+  font-weight: 300;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all .25s ease;
+}
+
+.main-btn {
+  background: var(--dark);
+  color: white;
+  padding: 15px 40px;
+  border-radius: 50px;
+  font-size: 14px;
+  letter-spacing: 2px;
+  box-shadow: 0 8px 25px #55464a20;
+}
+
+.main-btn:hover {
+  transform: translateY(-3px);
+  background: #79636a;
+}
+
+.progress-wrap {
+  width: 100%;
+  margin-bottom: 35px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  color: #b5a5a6;
+  font-size: 11px;
+  margin-bottom: 10px;
+}
+
+.progress-bar {
+  height: 3px;
+  width: 100%;
+  background: #f0e7e5;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  width: 0%;
+  background: var(--pink);
+  transition: width .5s ease;
+}
+
+.question-number {
+  font-family: Georgia, 'Times New Roman', 'Songti SC', serif;
+  font-size: 14px;
+  color: var(--pink);
+  margin-bottom: 18px;
+  letter-spacing: 2px;
+}
+
+.question {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.question-desc {
+  color: #b3a3a4;
+  font-size: 13px;
+  margin-bottom: 30px;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.option {
+  padding: 17px 15px;
+  border: 1px solid #eee3e1;
+  background: white;
+  color: var(--dark);
+  border-radius: 12px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.option:hover {
+  border-color: var(--pink);
+  background: #fff7f7;
+  transform: translateY(-2px);
+}
+
+.option:active {
+  transform: scale(.98);
+}
+
+.feedback {
+  margin-top: 22px;
+  font-size: 14px;
+  color: #c47f91;
+  min-height: 28px;
+  line-height: 1.8;
+  animation: fadeIn .4s ease;
+}
+
+.final-heart {
+  font-size: 75px;
+  margin-bottom: 20px;
+  animation: heartbeat 1.5s infinite;
+}
+
+.letter {
+  background: white;
+  border: 1px solid #f1e5e3;
+  padding: 28px 23px;
+  border-radius: 16px;
+  margin: 25px 0;
+  text-align: left;
+  line-height: 2.2;
+  font-size: 14px;
+  color: #79686b;
+  box-shadow: 0 10px 35px #55464a08;
+}
+
+.letter strong {
+  color: #c47f91;
+}
+
+.signature {
+  font-family: Georgia, 'Times New Roman', 'Songti SC', serif;
+  font-style: italic;
+  text-align: right;
+  margin-top: 18px;
+  color: var(--pink);
+  font-size: 17px;
+}
+
+.floating-heart {
+  position: fixed;
+  bottom: -30px;
+  font-size: 20px;
+  color: #e6a7b4;
+  pointer-events: none;
+  z-index: 1;
+  animation: floatUp 5s linear forwards;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: .8; }
+  100% { transform: translateY(-110vh) rotate(40deg); opacity: 0; }
+}
+
+.footer {
+  position: absolute;
+  bottom: 20px;
+  font-family: Georgia, 'Times New Roman', 'Songti SC', serif;
+  font-size: 11px;
+  color: #c6b6b5;
+  letter-spacing: 2px;
+  width: 100%;
+  text-align: center;
+}
+
+@media(max-width:380px) {
+  h1 { font-size: 32px; }
+  .question { font-size: 21px; }
+  .container { padding: 25px 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- 首页 -->
+  <section class="screen active" id="home">
+    <div class="top-label">A LITTLE GIFT FOR YOU</div>
+    <div class="heart">♡</div>
+    <h1>To My Baby</h1>
+    <p class="subtitle">
+      给世界上最可爱的宝宝：<br>
+      我偷偷准备了一份小礼物。<br>
+      里面有几个小问题，想邀请你回答。
+    </p>
+    <button class="main-btn" onclick="startQuiz()">
+      开始我们的小故事 ♡
+    </button>
+  </section>
+
+  <!-- 问题页面 -->
+  <section class="screen" id="quiz">
+    <div class="top-label">A LITTLE LOVE QUIZ</div>
+
+    <div class="progress-wrap">
+      <div class="progress-info">
+        <span>LOVE JOURNEY</span>
+        <span id="progressText">01 / 06</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress" id="progress"></div>
+      </div>
+    </div>
+
+    <div class="question-number" id="questionNumber">
+      QUESTION 01
+    </div>
+
+    <h2 class="question" id="question"></h2>
+    <p class="question-desc" id="questionDesc"></p>
+
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback"></div>
+  </section>
+
+  <!-- 最后告白 -->
+  <section class="screen" id="final">
+    <div class="top-label">JUST FOR YOU, BABY</div>
+
+    <div class="final-heart">💗</div>
+
+    <h1>给我最爱的宝宝</h1>
+
+    <p class="subtitle">
+      恭喜你完成了我们的小测试。<br>
+      现在，有一些话想认真告诉你。
+    </p>
+
+    <div class="letter">
+      亲爱的宝宝：<br><br>
+
+      其实这个小网站没有什么特别厉害的功能，
+      只是想给你一个小小的惊喜。<br><br>
+
+      我想告诉你，<strong>遇见你真的是一件很幸福的事情。</strong><br><br>
+
+      谢谢你出现在我的生活里，
+      谢谢你给我的每一个拥抱、每一次陪伴，
+      还有那些平凡却很珍贵的小瞬间。<br><br>
+
+      我不敢保证每天都会是完美的，
+      但我希望无论开心还是不开心，
+      我们都可以一起面对。<br><br>
+
+      <strong>宝宝，我们要在一起很久很久呀。</strong><br><br>
+
+      以后的日子也要一起走下去，
+      我还想和你一起去很多地方，
+      一起吃很多好吃的，
+      一起创造更多属于我们的回忆。<br><br>
+
+      <div class="signature">
+        永远喜欢你的我 ♡
+      </div>
+    </div>
+
+    <button class="main-btn" onclick="celebrate()">
+      再收下一颗爱心 ♡
+    </button>
+
+    <p class="subtitle" style="margin-top:25px;font-size:12px">
+      This little website is made with love.
+    </p>
+  </section>
+
+  <div class="footer">MADE WITH LOVE ♡</div>
+</div>
+
+<script>
+
+const questions = [
+  {
+    q: "宝宝，你喜欢我吗？",
+    desc: "这是一道非常重要的问题，请认真回答。",
+    options: [
+      "超级超级喜欢！ ❤️",
+      "喜欢到不行啦",
+      "你猜呀～"
+    ],
+    feedback: [
+      "嘿嘿，我也超级喜欢你！",
+      "那我可要开心一整天了！",
+      "不用猜，我知道你喜欢我，你也只能喜欢我。"
+    ]
+  },
+  {
+    q: "如果我突然说我想你了，你会？",
+    desc: "请问宝宝会怎么做呢？",
+    options: [
+      "马上回复：我也想你！",
+      "直接给你一个抱抱",
+      "偷偷笑，然后继续想你"
+    ],
+    feedback: [
+      "那我们是不是心有灵犀呀？",
+      "你多抱抱我！",
+      "被我发现你偷偷想我啦！"
+    ]
+  },
+  {
+    q: "如果我们可以一起去旅行，你想？",
+    desc: "想和你一起去看世界。",
+    options: [
+      "去海边看日落 🌅",
+      "去有雪的地方 ❄️",
+      "去哪里都可以，只要有你"
+    ],
+    feedback: [
+      "好呀，到时候一起吹海风！",
+      "那我负责牵紧你的手！",
+      "那我们一起走遍天涯海角！"
+    ]
+  },
+  {
+    q: "如果我不小心惹你生气了，你会？",
+    desc: "这是一道需要勇气的问题哈哈哈。",
+    options: [
+      "等你来哄我",
+      "先凶你一下，再给你机会",
+      "不管怎样，最后还是要抱抱"
+    ],
+    feedback: [
+      "嗯嗯嗯，我吻吻你呀。",
+      "不可以凶我T^T",
+      "抱抱是永远不会缺席的"
+    ]
+  },
+  {
+    q: "你觉得我最喜欢你什么？",
+    desc: "看看宝宝有没有猜中。",
+    options: [
+      "你的性格",
+      "你的可爱",
+      "因为你就是你呀"
+    ],
+    feedback: [
+      "你真的很好很好特别好呀。",
+      "点头，你特别可爱",
+      "好聪明，喜欢你不需要理由呀。"
+    ]
+  },
+  {
+    q: "最后一个问题，宝宝！",
+    desc: "请认真考虑，这可是终极问题。",
+    options: [
+      "以后也要一直在一起！",
+      "要陪你很久很久！",
+      "两个都要！不许反悔！"
+    ],
+    feedback: [
+      "一言为定！拉钩钩！",
+      "那我们的故事还要继续很久。",
+      "好好好，全部答应你呀，我喜欢你。❤️"
+    ]
+  }
+];
+
+let current = 0;
+let answered = false;
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(screen => {
+    screen.classList.remove('active');
+  });
+  document.getElementById(id).classList.add('active');
+}
+
+function startQuiz() {
+  current = 0;
+  showScreen('quiz');
+  renderQuestion();
+  createHearts();
+}
+
+function renderQuestion() {
+  answered = false;
+
+  const q = questions[current];
+
+  document.getElementById('questionNumber').textContent =
+    `QUESTION ${String(current + 1).padStart(2, '0')}`;
+
+  document.getElementById('progressText').textContent =
+    `${String(current + 1).padStart(2, '0')} / 06`;
+
+  document.getElementById('progress').style.width =
+    `${((current + 1) / questions.length) * 100}%`;
+
+  document.getElementById('question').textContent = q.q;
+  document.getElementById('questionDesc').textContent = q.desc;
+  document.getElementById('feedback').textContent = '';
+
+  const options = document.getElementById('options');
+  options.innerHTML = '';
+
+  q.options.forEach((option, index) => {
+    const button = document.createElement('button');
+    button.className = 'option';
+    button.textContent = option;
+
+    button.addEventListener('click', () => {
+      chooseAnswer(index);
+    });
+
+    options.appendChild(button);
+  });
+}
+
+function chooseAnswer(index) {
+  if (answered) return;
+  answered = true;
+
+  const q = questions[current];
+  const buttons = document.querySelectorAll('.option');
+
+  buttons.forEach((button, i) => {
+    button.disabled = true;
+    button.style.opacity = i === index ? '1' : '.45';
+
+    if (i === index) {
+      button.style.borderColor = '#d99aaa';
+      button.style.background = '#fff3f5';
+    }
+  });
+
+  document.getElementById('feedback').textContent =
+    q.feedback[index] + ' ♡';
+
+  createHearts();
+
+  setTimeout(() => {
+    current++;
+
+    if (current < questions.length) {
+      renderQuestion();
+    } else {
+      showScreen('final');
+      createHearts();
+    }
+  }, 1700);
+}
+
+function createHearts() {
+  const symbols = ['♡', '♥', '💕', '✨'];
+
+  for (let i = 0; i < 7; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'floating-heart';
+    heart.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration =
+      (3 + Math.random() * 3) + 's';
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+  }
+}
+
+function celebrate() {
+  for (let i = 0; i < 35; i++) {
+    setTimeout(createHearts, i * 80);
+  }
+}
+
+</script>
+</body>
+</html>
